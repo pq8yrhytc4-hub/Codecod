@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialVault - لوحة تحكم الحماية</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#ec4899',
+                        dark: '#0f172a',
+                        darker: '#020617'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darker text-gray-100 font-sans antialiased">
+    <script src="components/sidebar.js"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/security-card.js"></script>
+    <script src="components/stats-card.js"></script>
+    
+    <div class="flex h-screen overflow-hidden">
+        <app-sidebar></app-sidebar>
+        
+        <div class="flex-1 flex flex-col overflow-hidden relative">
+            <app-navbar></app-navbar>
+            
+            <main class="flex-1 overflow-y-auto bg-gradient-to-br from-darker via-dark to-darker p-4 lg:p-8">
+                <div class="max-w-7xl mx-auto space-y-6">
+                    
+                    <!-- Header Section -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                                مركز حماية الحسابات
+                            </h1>
+                            <p class="text-gray-400 mt-2">تحليل أمان وحماية الحسابات الاجتماعية</p>
+                        </div>
+                        <button onclick="showSecurityAlert()" class="px-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all flex items-center gap-2">
+                            <i data-feather="shield"></i>
+                            <span>فحص شامل</span>
+                        </button>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <stats-card icon="users" title="الحسابات المحمية" value="12" trend="+2" color="primary"></stats-card>
+                        <stats-card icon="alert-triangle" title="تهديدات محتملة" value="0" trend="ممتاز" color="green"></stats-card>
+                        <stats-card icon="lock" title="كلمات السر الضعيفة" value="1" trend="تحذير" color="yellow"></stats-card>
+                        <stats-card icon="check-circle" title="حالة الحماية" value="98%" trend="قوي" color="secondary"></stats-card>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Security Scanner Section -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-dark/50 backdrop-blur-xl border border-gray-800 rounded-2xl p-6 shadow-xl">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="p-3 bg-primary/10 rounded-xl">
+                                        <i data-feather="search" class="text-primary w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="text-xl font-bold">فاحص الأمان المتقدم</h2>
+                                        <p class="text-sm text-gray-400">تحقق من قوة كلمات المرور وحماية الحساب</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="relative">
+                                        <label class="block text-sm font-medium mb-2 text-gray-300">اسم المستخدم / البريد الإلكتروني</label>
+                                        <div class="relative">
+                                            <i data-feather="at-sign" class="absolute right-3 top-3 text-gray-500 w-5 h-5"></i>
+                                            <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم للتحقق..." 
+                                                class="w-full bg-darker/50 border border-gray-700 rounded-xl py-3 pr-10 pl-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                                        </div>
+                                    </div>
+
+                                    <div class="relative">
+                                        <label class="block text-sm font-medium mb-2 text-gray-300">اختبار قوة كلمة المرور</label>
+                                        <div class="relative">
+                                            <i data-feather="lock" class="absolute right-3 top-3 text-gray-500 w-5 h-5"></i>
+                                            <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور للاختبار..." 
+                                                class="w-full bg-darker/50 border border-gray-700 rounded-xl py-3 pr-10 pl-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                                        </div>
+                                        <div class="mt-2 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                            <div id="strengthBar" class="h-full w-0 bg-red-500 transition-all duration-500"></div>
+                                        </div>
+                                        <p id="strengthText" class="text-sm mt-1 text-gray-400">لم يتم الاختبار بعد</p>
+                                    </div>
+
+                                    <button onclick="analyzeSecurity()" class="w-full py-3 bg-gradient-to-r from-primary to-secondary rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                        <i data-feather="activity"></i>
+                                        <span>بدء التحليل الأمني</span>
+                                    </button>
+                                </div>
+
+                                <!-- Analysis Results -->
+                                <div id="analysisResults" class="hidden mt-6 p-4 bg-darker/50 rounded-xl border border-gray-800">
+                                    <div class="flex items-center gap-2 mb-3 text-green-400">
+                                        <i data-feather="check-circle"></i>
+                                        <span class="font-semibold">نتائج التحليل</span>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-300">
+                                        <li class="flex items-center gap-2">
+                                            <i data-feather="check" class="w-4 h-4 text-green-500"></i>
+                                            <span>الحساب غير موجود في قواعد البيانات المسربة</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i data-feather="check" class="w-4 h-4 text-green-500"></i>
+                                            <span>يوصى بتفعيل المصادقة الثنائية (2FA)</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i data-feather="info" class="w-4 h-4 text-blue-500"></i>
+                                            <span>آخر تسجيل دخال: منذ 2 ساعة من جهاز معروف</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity Feed -->
+                            <div class="bg-dark/50 backdrop-blur-xl border border-gray-800 rounded-2xl p-6 shadow-xl">
+                                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                    <i data-feather="activity" class="text-secondary"></i>
+                                    نشاط الأمان الأخير
+                                </h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-4 p-4 bg-darker/30 rounded-xl border border-gray-800/50">
+                                        <div class="p-2 bg-green-500/10 rounded-lg">
+                                            <i data-feather="smartphone" class="text-green-500 w-5 h-5"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-medium">تسجيل دخول جديد</p>
+                                            <p class="text-sm text-gray-400">iPhone 13 Pro - الرياض، السعودية</p>
+                                            <p class="text-xs text-gray-500 mt-1">منذ 30 دقيقة</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs rounded-full">آمن</span>
+                                    </div>
+
+                                    <div class="flex items-start gap-4 p-4 bg-darker/30 rounded-xl border border-gray-800/50">
+                                        <div class="p-2 bg-yellow-500/10 rounded-lg">
+                                            <i data-feather="key" class="text-yellow-500 w-5 h-5"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-medium">محاولة تغيير كلمة المرور</p>
+                                            <p class="text-sm text-gray-400">من جهاز غير معروف</p>
+                                            <p class="text-xs text-gray-500 mt-1">منذ 2 ساعة</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-yellow-500/10 text-yellow-400 text-xs rounded-full">مراقبة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Widgets -->
+                        <div class="space-y-6">
+                            <security-card></security-card>
+                            
+                            <div class="bg-dark/50 backdrop-blur-xl border border-gray-800 rounded-2xl p-6 shadow-xl">
+                                <h3 class="font-bold mb-4">نصائح الأمان</h3>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-darker/50 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors cursor-pointer">
+                                        <p class="text-sm font-medium text-gray-200">استخدم كلمات مرور فريدة</p>
+                                        <p class="text-xs text-gray-500 mt-1">لا تكرر نفس كلمة المرور على منصات مختلفة</p>
+                                    </div>
+                                    <div class="p-3 bg-darker/50 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors cursor-pointer">
+                                        <p class="text-sm font-medium text-gray-200">فعل المصادقة الثنائية</p>
+                                        <p class="text-xs text-gray-500 mt-1">أضف طبقة إضافية من الحماية لحساباتك</p>
+                                    </div>
+                                    <div class="p-3 bg-darker/50 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors cursor-pointer">
+                                        <p class="text-sm font-medium text-gray-200">احذر من التصيد الاحتيالي</p>
+                                        <p class="text-xs text-gray-500 mt-1">لا تدخل بياناتك على روابط مشبوهة</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 rounded-2xl p-6">
+                                <div class="text-center">
+                                    <i data-feather="award" class="w-12 h-12 mx-auto text-primary mb-3"></i>
+                                    <h4 class="font-bold text-lg">مستوى الحماية: عالي</h4>
+                                    <p class="text-sm text-gray-300 mt-2">حساباتك محمية بشكل جيد. استمر في اتباع أفضل الممارسات.</p>
+                                    <button class="mt-4 px-4 py-2 bg-primary rounded-lg text-sm font-medium hover:bg-primary/80 transition-colors">
+                                        تحديث الإعدادات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>
